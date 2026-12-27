@@ -1,0 +1,47 @@
+{
+  "name": "aegion-nexus",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "check": "astro check",
+    "preview": "astro preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chaitu4765/aegion-dynamic.git"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/chaitu4765/aegion-dynamic/issues"
+  },
+  "homepage": "https://github.com/chaitu4765/aegion-dynamic#readme",
+  "dependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/react": "^4.4.2",
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource-variable/space-grotesk": "^5.3.1",
+    "@fontsource/dm-serif-display": "^5.3.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "astro": "^5.18.2",
+    "framer-motion": "^15.0.3",
+    "lucide-react": "^1.94.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5",
+    "three": "^0.187.0",
+    "typescript": "^5.9.3"
+  },
+  "private": true,
+  "devDependencies": {
+    "@types/three": "^0.187.0",
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2"
+  }
+}

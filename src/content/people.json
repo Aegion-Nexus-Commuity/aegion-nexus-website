@@ -1,0 +1,14 @@
+[
+  {
+    "name": "Priya R.",
+    "about": "Member since 2023",
+    "quote": "Aegion didn’t just teach me to code — it gave me a room full of people who wanted to see me figure it out.",
+    "interests": ["Coding", "Peer learning"]
+  },
+  {
+    "name": "Arjun M.",
+    "about": "Workshop lead",
+    "quote": "Every session feels like the start of something. We walk in with questions, walk out with a working prototype.",
+    "interests": ["Workshops", "Prototyping"]
+  }
+]

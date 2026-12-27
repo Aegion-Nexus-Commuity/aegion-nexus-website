@@ -1,0 +1,213 @@
+---
+import "@fontsource-variable/inter";
+import "@fontsource-variable/space-grotesk";
+import "@fontsource/dm-serif-display/latin-400-italic.css";
+import "@fontsource/dm-serif-display/latin-400.css";
+import "./style.css";
+import {
+  ArrowUpRight,
+  Menu,
+  X,
+  Mail,
+  Phone,
+  ArrowUp,
+  RotateCcw,
+} from "lucide-react";
+const { title = "Aegion Nexus", event = false } = Astro.props;
+const links = ["Home", "Gallery", "People", "Events", "Projects", "Play"];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Explore Aegion Nexus, a student-led community in Vizag. Meet the people, discover projects and join Sunday Build Hours."
+    />
+    <link rel="icon" href="/mark.svg" />
+    <title>{title} · Student community in Vizag</title>
+    {!event && <script is:inline>
+      if (
+        !location.hash &&
+        !matchMedia("(prefers-reduced-motion: reduce)").matches
+      ) {
+        document.documentElement.classList.add("intro-pending");
+        setTimeout(
+          () => document.documentElement.classList.remove("intro-pending"),
+          2600,
+        );
+      }
+    </script>}
+  </head>
+  <body>
+    <a href="#main" class="sr-only focus:not-sr-only">
+      Skip to content
+    </a>
+    <header>
+      <div class="wrap flex items-center justify-between">
+        <a href="/#home" class="brand">
+          <img width="40" height="40" src="/mark.svg" alt="" />
+          Aegion Nexus
+        </a>
+        <nav id="navigation">
+          {links.map((label) => (
+            <a
+              href={
+                "/#" + (label === "Gallery" ? "photos" : label.toLowerCase())
+              }
+              class:list={{ active: label === (event ? "Events" : "Home") }}
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
+        <button class="pill join" data-join>
+          Join community <ArrowUpRight size={17} />
+        </button>
+        <button
+          id="menu"
+          aria-label="Navigation"
+          aria-expanded="false"
+          aria-controls="navigation"
+        >
+          <Menu />
+          <X />
+        </button>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="wrap">
+      <div class="text-center py-24">
+        <img
+          class="mx-auto mb-5"
+          width="50"
+          height="50"
+          src="/mark.svg"
+          alt=""
+        />
+        <h2>
+          Find your place in the <em>Nexus.</em>
+        </h2>
+        <button class="pill mt-8" data-join>
+          Join community <ArrowUpRight size={18} />
+        </button>
+      </div>
+      <div class="flex gap-5 flex-wrap items-center border-t border-white/15 py-8 text-sm">
+        <span class="mr-auto">© {new Date().getFullYear()} Aegion Nexus</span>
+        {!event && (
+          <button data-replay class="flex gap-2 items-center">
+            <RotateCcw size={15} />
+            Replay intro
+          </button>
+        )}
+        <a href="https://instagram.com/aegion_community">Instagram ↗</a>
+        <a href="https://github.com/chaitu4765/aegion-dynamic">GitHub ↗</a>
+        <a href="mailto:aegioncommunity@gmail.com">Email ↗</a>
+        <a href="#" aria-label="Back to top">
+          <ArrowUp size={20} />
+        </a>
+      </div>
+    </footer>
+    <dialog id="join" aria-labelledby="invite">
+      <form method="dialog">
+        <button class="circle close" aria-label="Close">
+          <X />
+        </button>
+      </form>
+      <img src="/mark.svg" width="46" alt="" />
+      <h3 id="invite">Join Aegion Nexus</h3>
+      <p>
+        Every student is welcome. Send us a message to get the time and venue
+        for Sunday’s Build Hours.
+      </p>
+      <a class="pill mt-6" href="https://instagram.com/aegion_community">
+        @aegion_community <ArrowUpRight size={18} />
+      </a>
+      <a
+        class="flex items-center gap-3 mt-6"
+        href="mailto:aegioncommunity@gmail.com?subject=Joining%20Aegion%20Nexus"
+      >
+        <Mail size={18} />
+        aegioncommunity@gmail.com
+      </a>
+      <a class="flex items-center gap-3 mt-4" href="tel:+919652391591">
+        <Phone size={18} />
+        +91 96523 91591
+      </a>
+    </dialog>
+    <script>
+      const menu = document.querySelector("#menu")!;
+      const nav = document.querySelector("nav")!;
+      function toggle(open = false) {
+        nav.classList.toggle("open", open);
+        menu.setAttribute("aria-expanded", String(open));
+      }
+      menu.addEventListener("click", () =>
+        toggle(!nav.classList.contains("open")),
+      );
+      document.addEventListener("click", (e) => {
+        if (!(e.target as Element).closest("#menu")) toggle();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") toggle();
+      });
+      document
+        .querySelectorAll("[data-join]")
+        .forEach((button) =>
+          button.addEventListener("click", () =>
+            document.querySelector<HTMLDialogElement>("#join")!.showModal(),
+          ),
+        );
+      const sections = [...document.querySelectorAll("main > [id]")];
+      function update() {
+        const current = sections
+          .filter((s) => s.getBoundingClientRect().top < innerHeight * 0.42)
+          .pop();
+        if (current)
+          nav
+            .querySelectorAll("a")
+            .forEach((a) =>
+              a.classList.toggle("active", a.hash === "#" + current.id),
+            );
+      }
+      update();
+      window.addEventListener("scroll", update, { passive: true });
+      const reveal = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            entry.target.classList.add("reveal");
+            reveal.unobserve(entry.target);
+          }
+        },
+        { threshold: 0.1 },
+      );
+      document
+        .querySelectorAll(".block-section h2,footer h2,.block-section > .label")
+        .forEach((el) => reveal.observe(el));
+      const motion = matchMedia("(prefers-reduced-motion: reduce)");
+      document.querySelectorAll<HTMLElement>(".art").forEach((art) => {
+        art.addEventListener("pointermove", (e) => {
+          if (motion.matches) return;
+          const rect = art.getBoundingClientRect();
+          art.style.setProperty(
+            "--rx",
+            (0.5 - (e.clientY - rect.top) / rect.height) * 54 + "deg",
+          );
+          art.style.setProperty(
+            "--ry",
+            ((e.clientX - rect.left) / rect.width - 0.5) * 76 + "deg",
+          );
+        });
+        art.addEventListener("pointerleave", () => {
+          art.style.removeProperty("--rx");
+          art.style.removeProperty("--ry");
+        });
+      });
+    </script>
+  </body>
+</html>

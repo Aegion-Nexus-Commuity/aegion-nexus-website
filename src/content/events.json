@@ -1,0 +1,35 @@
+[
+  {
+    "id": "build-hours",
+    "title": "Build Hours",
+    "type": "Weekly meetup",
+    "schedule": "Every Sunday",
+    "intro": "Bring a project, a question, or just a little curiosity.",
+    "story": "Students gather around a table with laptops, loose wires and half-finished ideas. Pick a problem to work on, find someone who’s tried it before, or help a newcomer take their first step. Come back the next Sunday to share what changed.",
+    "photos": [5, 1, 2, 3, 4, 6, 7]
+  },
+  {
+    "id": "proxima",
+    "title": "Proxima",
+    "type": "Trivia night",
+    "intro": "An evening of quick questions, close calls and team debates.",
+    "story": "Proxima brought the community together for a night of trivia. Teams had to compare notes and settle on an answer under pressure. The photos capture the people behind the questions, the winners and the gathering after the last round.",
+    "photos": [9, 8, 10, 11, 12, 13]
+  },
+  {
+    "id": "lets-c",
+    "title": "Let’s C",
+    "type": "Workshop series",
+    "intro": "A hands-on introduction to programming in C.",
+    "story": "We started with syntax and moved into the logic behind a working program. Students learned to follow the path of their code, find where it went wrong and test a fix. Those debugging habits travel well across languages.",
+    "photos": []
+  },
+  {
+    "id": "city-decoded",
+    "title": "City Decoded",
+    "type": "Field study",
+    "intro": "A closer look at everyday life in Vizag.",
+    "story": "What do you notice when you slow down on a familiar street? City Decoded invited students to observe the city, listen to the people around them and document everyday experiences from their own perspective.",
+    "photos": []
+  }
+]

@@ -1,0 +1,38 @@
+---
+import Layout from "../../Layout.astro";
+import events from "../../content/events.json";
+import Gallery from "../../Gallery";
+import EventSky from "../../EventSky";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
+export function getStaticPaths() {
+  return events.map((event) => ({
+    params: { id: event.id },
+    props: { event },
+  }));
+}
+const { event } = Astro.props;
+---
+
+<Layout title={event.title + " · Aegion Nexus"} event>
+  <article class="wrap block-section">
+    <a href="/#events" class="flex gap-2 items-center mb-14">
+      <ArrowLeft size={18} /> All events
+    </a>
+    <div class="split event-story">
+      <div>
+        <div class="label">
+          {event.type} · {event.schedule || "Archive"}
+        </div>
+        <h1>{event.title}</h1>
+        <p class="max-w-2xl">{event.story}</p>
+        {event.schedule && (
+          <button class="link" data-join>
+            Get this Sunday’s details <ArrowUpRight size={18} />
+          </button>
+        )}
+      </div>
+      <EventSky id={event.id} detail />
+    </div>
+    {event.photos.length > 0 && <Gallery client:load ids={event.photos} />}
+  </article>
+</Layout>

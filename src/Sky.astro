@@ -1,0 +1,102 @@
+---
+let seed = 191;
+const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const stars = Array.from({ length: 620 }, () => [
+  random() * 1500,
+  random() * 840,
+  random() ** 4 * 1.35 + 0.34,
+  random() * 0.72 + 0.2,
+]);
+const groups = [
+  {
+    id: "people",
+    name: "People",
+    points: [
+      [5, 295],
+      [74, 253],
+      [142, 278],
+      [213, 195],
+      [281, 214],
+      [323, 144],
+    ],
+    path: "5,295 74,253 142,278 213,195 281,214 323,144",
+    main: 3,
+  },
+  {
+    id: "events",
+    name: "Events",
+    points: [
+      [76, 570],
+      [130, 473],
+      [218, 449],
+      [276, 378],
+    ],
+    path: "76,570 130,473 218,449 276,378",
+    main: 2,
+  },
+  {
+    id: "projects",
+    name: "Projects",
+    points: [
+      [1197, 186],
+      [1270, 230],
+      [1345, 166],
+      [1447, 196],
+      [1405, 290],
+      [1329, 331],
+    ],
+    path: "1197,186 1270,230 1345,166 1447,196 1405,290 1329,331 1270,230",
+    main: 1,
+  },
+  {
+    id: "play",
+    name: "Play",
+    points: [
+      [1203, 419],
+      [1296, 473],
+      [1375, 421],
+      [1501, 465],
+    ],
+    path: "1203,419 1296,473 1375,421 1501,465",
+    main: 2,
+  },
+];
+---
+
+<svg
+  class="sky"
+  viewBox="0 0 1500 840"
+  preserveAspectRatio="none"
+  aria-label="Explore the community through the stars"
+>
+  {stars.map(([cx, cy, r, o]) => (
+    <circle cx={cx} cy={cy} r={r} opacity={o} fill="#c1cbff" />
+  ))}
+  {groups.map(({ id, name, points, path, main }) => (
+    <a href={"#" + id} aria-label={name}>
+      <polyline
+        points={path}
+        fill="none"
+        stroke="transparent"
+        stroke-width="28"
+      />
+      <polyline points={path} fill="none" stroke="currentColor" />
+      {points.map(([x, y], i) => (
+        <g transform={"translate(" + x + " " + y + ")"}>
+          <circle r={i === main ? 5 : 2.6} fill="#dee6ff" class="spark" />
+          {i === main && (
+            <>
+              <path
+                fill="white"
+                d="M0 -17 Q1 -1 14 0 Q1 1 0 17 Q-1 1 -14 0 Q-1 -1 0 -17"
+              />
+              <text x="0" y="-25" text-anchor="middle" fill="white">
+                {name}
+              </text>
+            </>
+          )}
+        </g>
+      ))}
+    </a>
+  ))}
+</svg>

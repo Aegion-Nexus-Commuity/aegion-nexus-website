@@ -1,0 +1,164 @@
+.event-grid,
+.event-story .event-sky {
+  position: relative;
+  isolation: isolate;
+}
+.event-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 60px 4%;
+}
+.event-grid::before,
+.event-story .event-sky::before {
+  content: "";
+  position: absolute;
+  inset: -50px 0;
+  z-index: -1;
+  background: url("./event-stars.svg");
+  mask-image: linear-gradient(transparent, black 17%, black 80%, transparent);
+}
+.event-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  text-align: center;
+  padding: 10px 0 20px;
+}
+.event-sky {
+  width: 100%;
+  color: var(--accent);
+  text-align: center;
+}
+.event-sky svg {
+  width: 100%;
+  overflow: visible;
+  background: radial-gradient(ellipse, #212d6080, transparent 69%);
+  transform: translate(var(--pan-x, 0), var(--pan-y, 0));
+  transition: transform 0.55s ease-out;
+}
+.chart-guide,
+.chart-line,
+.star-leader {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.chart-guide {
+  opacity: 0.16;
+  stroke-dasharray: 2 5;
+}
+.chart-line {
+  opacity: 0.75;
+}
+.star-leader {
+  stroke-dasharray: 3 3;
+  opacity: 0.5;
+}
+.event-sky text {
+  fill: #cbd4ff;
+  font:
+    italic 14px "DM Serif Display",
+    serif;
+}
+.event-sky g {
+  color: #e4eaff;
+  filter: drop-shadow(0 0 5px #8fa5ff);
+}
+.star-halo {
+  fill: #90a6ff22;
+}
+.north-star {
+  fill: white;
+  filter: drop-shadow(0 0 8px #91aaff);
+}
+.event-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--accent);
+  text-transform: uppercase;
+  font-size: clamp(10px, 0.85vw, 13px);
+  letter-spacing: 0.14em;
+  font-weight: 600;
+  margin-top: 15px;
+}
+.event-meta svg {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.35s;
+}
+.event-copy h3 {
+  font-size: clamp(35px, 3.8vw, 60px);
+  margin: 12px 0;
+}
+.event-copy p {
+  font-size: clamp(14px, 1.1vw, 17px);
+  max-width: 38ch;
+  text-wrap: balance;
+}
+.event-story {
+  margin-bottom: 4rem;
+}
+.event-story h1 {
+  font-size: clamp(48px, 6vw, 104px);
+}
+.event-story figcaption {
+  font:
+    italic 30px "DM Serif Display",
+    serif;
+}
+.event-story figcaption p {
+  max-width: 44ch;
+  margin: 10px auto;
+  font:
+    normal 15px/1.6 "Inter Variable",
+    sans-serif;
+  text-wrap: balance;
+}
+.event-card:is(:hover, :focus-visible) .event-meta svg {
+  transform: translate(3px, -3px);
+}
+:is(.event-card:hover, .event-card:focus-visible, .event-story:hover)
+  .chart-line {
+  opacity: 1;
+  stroke: #edf1ff;
+  stroke-dasharray: 1;
+  animation: trace-chart 0.85s ease-out;
+  filter: drop-shadow(0 0 4px #7a91ff);
+}
+:is(.event-card:hover, .event-card:focus-visible, .event-story:hover)
+  .north-star {
+  animation: guide-star 2s ease-in-out infinite alternate;
+}
+@keyframes trace-chart {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes guide-star {
+  to {
+    transform: rotate(45deg) scale(1.32);
+  }
+}
+@media (max-width: 760px) {
+  .event-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+  .event-sky text {
+    font-size: 16px;
+  }
+  .event-meta {
+    letter-spacing: 0.09em;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .event-sky svg {
+    transform: none;
+  }
+}

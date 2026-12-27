@@ -1,0 +1,8 @@
+[
+  {
+    "title": "Aegion Nexus",
+    "repo": "chaitu4765/aegion-dynamic",
+    "summary": "The community website you’re exploring. Help document a meetup, improve the gallery or design a new constellation puzzle.",
+    "stack": ["Astro", "React", "TypeScript", "Tailwind CSS"]
+  }
+]
