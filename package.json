@@ -10,15 +10,15 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/chaitu4765/aegion-dynamic.git"
+    "url": "git+https://github.com/Aegion-Nexus-Commuity/aegion-nexus-website.git"
   },
   "keywords": [],
   "author": "",
   "type": "module",
   "bugs": {
-    "url": "https://github.com/chaitu4765/aegion-dynamic/issues"
+    "url": "https://github.com/Aegion-Nexus-Commuity/aegion-nexus-website/issues"
   },
-  "homepage": "https://github.com/chaitu4765/aegion-dynamic#readme",
+  "homepage": "https://github.com/Aegion-Nexus-Commuity/aegion-nexus-website#readme",
   "dependencies": {
     "@astrojs/check": "^0.9.12",
     "@astrojs/react": "^4.4.2",
